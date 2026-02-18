@@ -1,0 +1,5 @@
+relationship 083617e5-f12e-4cec-91c8-b68dd6658d7d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Amazon_stock_data.Date
+	toColumn: LocalDateTable_0cef47de-c8a3-45cc-b14d-d59e2fac2eb6.Date
+

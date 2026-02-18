@@ -1,0 +1,76 @@
+table Amazon_stock_data
+	lineageTag: 47552803-5b60-4738-a917-998d5a3b2929
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9f176ebd-3d71-4840-903f-a1e05e5085f4
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 083617e5-f12e-4cec-91c8-b68dd6658d7d
+			defaultHierarchy: LocalDateTable_0cef47de-c8a3-45cc-b14d-d59e2fac2eb6.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Close
+		dataType: int64
+		formatString: 0
+		lineageTag: 96b15d45-fcd9-4e20-8eb3-91100712e22a
+		summarizeBy: sum
+		sourceColumn: Close
+
+		annotation SummarizationSetBy = Automatic
+
+	column High
+		dataType: int64
+		formatString: 0
+		lineageTag: ea312725-3e52-4af1-8f11-ed9ea151afcd
+		summarizeBy: sum
+		sourceColumn: High
+
+		annotation SummarizationSetBy = Automatic
+
+	column Low
+		dataType: int64
+		formatString: 0
+		lineageTag: e2799d6c-46d5-4a9d-84f1-373ee850be22
+		summarizeBy: sum
+		sourceColumn: Low
+
+		annotation SummarizationSetBy = Automatic
+
+	column Open
+		dataType: int64
+		formatString: 0
+		lineageTag: 668e6cdd-7dc6-4b22-8cc8-6af894a11e54
+		summarizeBy: sum
+		sourceColumn: Open
+
+		annotation SummarizationSetBy = Automatic
+
+	column Volume
+		dataType: int64
+		formatString: 0
+		lineageTag: 8709991b-8472-4b0f-9baa-048fa835f73d
+		summarizeBy: sum
+		sourceColumn: Volume
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Amazon_stock_data = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\carlo.loddo\Downloads\PBITestGIT\PBIP-Test\Amazon_stock_data.csv"),[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Date", type date}, {"Close", Int64.Type}, {"High", Int64.Type}, {"Low", Int64.Type}, {"Open", Int64.Type}, {"Volume", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

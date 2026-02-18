@@ -1,0 +1,20 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: it-IT
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Amazon_stock_data"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Amazon_stock_data
+ref table DateTableTemplate_8ecf27a2-48ff-4068-bcd6-0e2456afb0a0
+ref table LocalDateTable_0cef47de-c8a3-45cc-b14d-d59e2fac2eb6
+
+ref cultureInfo en-US
+
